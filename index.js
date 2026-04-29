@@ -68,7 +68,7 @@ async function describeEC2Instances(regionName) {
 function describeResponseToInstance(response) {
     return response.data.Reservations.flatMap(reservation =>
         reservation.Instances.map(instance => {
-            const nameTag = instance.Tags.find(tag => tag.Key === 'Name');
+            const nameTag = (instance.Tags || []).find(tag => tag.Key === 'Name');
             return {
                 id: instance.InstanceId,
                 name: nameTag ? nameTag.Value : 'Empty',
